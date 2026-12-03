@@ -25,3 +25,6 @@ pub const NATIVE_KERNEL_FATBIN: &[u8] =
 #[cfg(feature = "native-cuda")]
 pub const PROGRESS_KERNEL_FATBIN: &[u8] =
     include_bytes!(concat!(env!("OUT_DIR"), "/tatara_progress.fatbin"));
+
+#[cfg(feature = "gikou2-cuda")]
+pub const GIKOU2_FATBIN: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/tatara_gikou2.fatbin"));

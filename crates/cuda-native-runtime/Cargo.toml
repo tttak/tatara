@@ -12,6 +12,7 @@ publish = false
 default = []
 # Compiles CUDA C++ sources to an embedded fatbin; host backend selection belongs to consumers.
 native-cuda = []
+gikou2-cuda = ["native-cuda"]
 
 [lints]
 workspace = true

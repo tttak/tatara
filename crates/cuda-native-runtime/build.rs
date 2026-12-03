@@ -86,6 +86,15 @@ fn main() {
         "kernels/progress_kernels.cu",
         &output_dir.join("tatara_progress.fatbin"),
     );
+    if env::var_os("CARGO_FEATURE_GIKOU2_CUDA").is_some() {
+        println!("cargo:rerun-if-changed=kernels/gikou2.cu");
+        compile_fatbin(
+            &nvcc,
+            &codegen,
+            "kernels/gikou2.cu",
+            &output_dir.join("tatara_gikou2.fatbin"),
+        );
+    }
 }
 
 fn compile_fatbin(nvcc: &Path, codegen: &str, source: &str, output: &Path) {
